@@ -1,0 +1,69 @@
+[project]
+name = "fused-sae-kernels"
+version = "0.1.0"
+description = "Fused CUDA kernels for the training step of TopK sparse autoencoders, as a plugin for sae_lens."
+readme = "readme.md"
+license = "MIT"
+license-files = ["license"]
+authors = [
+    { name = "Hari Aakash K" },
+    { name = "Vedant Kulkarni" },
+    { name = "Yajat Rangnekar" },
+]
+requires-python = ">=3.11,<3.14"
+keywords = ["sparse autoencoder", "interpretability", "cuda", "sae_lens", "topk"]
+classifiers = [
+    "Environment :: GPU :: NVIDIA CUDA :: 12",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "ninja>=1.11",
+    "nvidia-cutlass==4.2.0.0",
+    "sae-lens>=6.50,<7",
+    "torch>=2.13",
+]
+
+[project.urls]
+Repository = "https://github.com/gamemaker1/fused-kernels-sae"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "ruff>=0.8",
+]
+
+[build-system]
+requires = ["uv_build>=0.12,<0.13"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "fsae"
+module-root = ""
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cu126" }]
+
+[[tool.uv.index]]
+name = "pytorch-cu126"
+url = "https://download.pytorch.org/whl/cu126"
+explicit = true
+
+[tool.pytest.ini_options]
+testpaths = ["test"]
+python_files = ["*.py"]
+addopts = ["-ra", "--strict-markers"]
+markers = [
+    "gpu: needs a CUDA device",
+    "slow: takes more than a few seconds on a GPU",
+]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+src = [".", "test"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM"]
+ignore = ["E731"]

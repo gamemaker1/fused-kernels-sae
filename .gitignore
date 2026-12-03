@@ -1,0 +1,20 @@
+# Python bytecode, virtual environments, and tool caches.
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Build output from `uv build`.
+build/
+dist/
+*.egg-info/
+
+# Secrets such as Hugging Face and wandb tokens.
+.env
+
+# Editor and operating system files.
+.vscode/
+.idea/
+.DS_Store
